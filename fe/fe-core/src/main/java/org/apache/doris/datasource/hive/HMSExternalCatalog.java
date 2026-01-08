@@ -83,6 +83,10 @@ public class HMSExternalCatalog extends ExternalCatalog {
     // from remoteTable object.
     public static final String GET_SCHEMA_FROM_TABLE = "get_schema_from_table";
 
+    // staging dir for hive write operations.
+    public static final String HIVE_WRITE_STAGING_DIR = "hive.write_staging_dir";
+    public static final String DEFAULT_HIVE_STAGING_DIR = "/tmp/.doris_staging";
+
     // -1 means cache with no ttl
     public static final int CACHE_NO_TTL = -1;
     // 0 means cache is disabled; >0 means cache with ttl;

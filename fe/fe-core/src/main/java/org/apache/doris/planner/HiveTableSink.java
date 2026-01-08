@@ -159,7 +159,10 @@ public class HiveTableSink extends BaseExternalTableDataSink {
 
     private String createTempPath(String location) {
         String user = ConnectContext.get().getUserIdentity().getQualifiedUser();
-        return LocationPath.getTempWritePath(location, "/tmp/.doris_staging/" + user);
+        String stagingDir = targetTable.getCatalog().getProperties()
+                .getOrDefault(HMSExternalCatalog.HIVE_WRITE_STAGING_DIR, HMSExternalCatalog.DEFAULT_HIVE_STAGING_DIR);
+        String prefix = stagingDir.endsWith("/") ? stagingDir + user : stagingDir + "/" + user;
+        return LocationPath.getTempWritePath(location, prefix);
     }
 
     private void setCompressType(THiveTableSink tSink, TFileFormatType formatType) {
